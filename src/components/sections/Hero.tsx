@@ -1,60 +1,107 @@
-import Button from "@/components/ui/Button";
-import { SITE } from "@/lib/constants";
+import Link from "next/link";
+import { SITE, STATS } from "@/lib/constants";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-end pt-20 overflow-hidden">
+    <section className="relative h-screen min-h-screen overflow-hidden">
 
-      {/* Arka plan placeholder — gerçek fotoğraf sonra eklenecek */}
-      <div className="absolute inset-0 bg-navy">
-        <div className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, #1B2D4F 0%, #0F1E35 50%, #1B2D4F 100%)" }} />
-        {/* Desen */}
-        <div className="absolute inset-0 opacity-5"
-          style={{ backgroundImage: "repeating-linear-gradient(45deg, #AF8D2C 0, #AF8D2C 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px" }} />
+      {/* Arka plan fotoğrafı */}
+      <div className="absolute inset-0">
+        <img
+          src="/hero-villa.jpg"
+          alt="Narçiçeği Villaları"
+          className="w-full h-full object-cover"
+        />
       </div>
 
-      {/* Gold alt çizgi */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gold" />
+      {/* Karartma overlay */}
+      <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.2) 100%)" }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pb-24 w-full">
-        <div className="max-w-3xl">
+      {/* Gold alt çizgi */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gold opacity-60" />
+
+      {/* İçerik */}
+      <div className="absolute inset-0 flex flex-col justify-between px-8 lg:px-16 py-8">
+
+        {/* Üst — navbar alanı (Navbar fixed olduğu için boş) */}
+        <div />
+
+        {/* Alt — ana içerik */}
+        <div>
           {/* Etiket */}
-          <div className="flex items-center gap-3 mb-8">
+          <div className="flex items-center gap-3 mb-6">
             <span className="block w-8 h-px bg-gold" />
-            <span className="text-gold text-xs font-body tracking-widest uppercase">
+            <span className="text-xs font-body tracking-widest uppercase" style={{ color: "#AF8D2C" }}>
               Est. {SITE.founded} — Maltepe, İstanbul
             </span>
           </div>
 
-          {/* Başlık */}
+          {/* Ana başlık */}
           <h1
-            className="font-display font-bold text-white mb-8"
-            style={{ fontSize: "clamp(3rem, 8vw, 7rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}
+            className="font-display font-bold text-white mb-4"
+            style={{
+              fontSize: "clamp(4rem, 12vw, 11rem)",
+              lineHeight: 1,
+              letterSpacing: "-0.02em",
+            }}
           >
-            Ekşioğlu<br />
-            <span style={{ color: "#AF8D2C" }}>Teknik</span><br />
-            İnşaat
+            Narçiçeği
           </h1>
+          <h2
+            className="font-display font-bold mb-14"
+            style={{
+              fontSize: "clamp(2rem, 6vw, 5.5rem)",
+              lineHeight: 1,
+              letterSpacing: "-0.01em",
+              color: "#AF8D2C",
+            }}
+          >
+            Villaları
+          </h2>
 
-          <p className="text-white/60 font-body text-lg max-w-lg leading-relaxed mb-10">
-            {SITE.tagline}. 30 yılı aşkın deneyimimizle İstanbul'da güvenilir konut projeleri inşa ediyoruz.
-          </p>
+          {/* Stat satırı + CTA */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            {/* Stats */}
+            <div className="flex items-center gap-0">
+              {STATS.map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className="pr-8 lg:pr-12"
+                  style={{ borderRight: i < STATS.length - 1 ? "1px solid rgba(255,255,255,0.15)" : "none", paddingLeft: i > 0 ? "2rem" : 0 }}
+                >
+                  <p
+                    className="font-display font-bold text-white"
+                    style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)", lineHeight: 1 }}
+                  >
+                    {stat.value}
+                  </p>
+                  <p className="text-xs font-body tracking-widest uppercase mt-1" style={{ color: "rgba(255,255,255,0.5)" }}>
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button href="/projeler" size="lg">
-              Projelerimiz
-            </Button>
-            <a href="/iletisim" className="hero-outline-btn">
-              İletişime Geç
-            </a>
+            {/* CTA butonları */}
+            <div className="flex items-center gap-4">
+              <Link
+                href="/projeler"
+                className="font-display font-semibold text-xs tracking-widest uppercase px-8 py-4 transition-colors"
+              style={{ background: "#AF8D2C", color: "white" }}
+              >
+                Projelerimiz →
+              </Link>
+              <a href="#" className="hero-outline-btn-white">
+                İletişim
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 right-12 flex flex-col items-center gap-2 opacity-30">
-        <span className="text-white text-xs tracking-widest uppercase font-body">Keşfet</span>
+      <div className="absolute bottom-10 right-10 flex flex-col items-center gap-2" style={{ opacity: 0.4 }}>
+        <span className="text-white text-xs tracking-widest uppercase font-body" style={{ writingMode: "vertical-rl" }}>Keşfet</span>
         <style>{`
           @keyframes scrollLine {
             0% { transform: scaleY(0); transform-origin: top; }
@@ -63,18 +110,16 @@ export default function Hero() {
             100% { transform: scaleY(0); transform-origin: bottom; }
           }
           .scroll-line { animation: scrollLine 1.5s ease-in-out infinite; }
-          .hero-outline-btn {
+          .hero-outline-btn-white {
             display: inline-flex; align-items: center; justify-content: center;
             font-family: 'Antonio', sans-serif; font-weight: 600;
             text-transform: uppercase; letter-spacing: 0.1em;
-            padding: 1rem 2.5rem; font-size: 1rem;
+            padding: 1rem 2rem; font-size: 0.75rem;
             color: white; border: 1px solid rgba(255,255,255,0.4);
             background: transparent; text-decoration: none;
             transition: background 0.2s, color 0.2s;
           }
-          .hero-outline-btn:hover {
-            background: white; color: #1B2D4F;
-          }
+          .hero-outline-btn-white:hover { background: white; color: #1B2D4F; }
         `}</style>
         <span className="scroll-line block w-px h-16 bg-white" />
       </div>
